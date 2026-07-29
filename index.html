@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniMind AI - Universal AI Assistant for Gmail, WhatsApp, Outlook & Telegram</title>
+  <meta name="description" content="OmniMind AI connects your Gmail, WhatsApp, Outlook, and Telegram. Auto-generate thread summaries, extract action items, and set smart calendar reminders effortlessy.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glowing Orbs -->
+  <div class="bg-glow-orb orb-1"></div>
+  <div class="bg-glow-orb orb-2"></div>
+  <div class="bg-glow-orb orb-3"></div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon-wrapper">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span>OmniMind <span class="gradient-text">AI</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#demo">Live Playground</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Mode">
+          <span id="themeIcon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </span>
+        </button>
+        <a href="#integrations" class="btn btn-glass btn-sm">Connect Apps</a>
+        <a href="#demo" class="btn btn-primary btn-sm">Try Interactive Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>Next-Gen Agentic Intelligence • Gmail • WhatsApp • Outlook • Telegram</span>
+      </div>
+
+      <h1 class="hero-title">
+        One AI Assistant for All Your <span class="gradient-text">Emails & Messaging.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Connect Gmail, WhatsApp, Outlook, and Telegram. Let your AI agent automatically summarize long threads, extract urgent action items, and auto-schedule reminders in seconds.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#demo" class="btn btn-primary">
+          <span>Start Free 14-Day Trial</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+        <a href="#demo" class="btn btn-glass">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span>Watch Live AI Simulator</span>
+        </a>
+      </div>
+
+      <!-- Connected Platform Badges Bar -->
+      <div class="hero-platforms">
+        <div class="hero-platform-chip">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#EA4335"/>
+          </svg>
+          <span>Gmail</span>
+        </div>
+        <div class="hero-platform-chip">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z" fill="#25D366"/>
+          </svg>
+          <span>WhatsApp</span>
+        </div>
+        <div class="hero-platform-chip">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M1 17.5l9 4.5v-10L1 7.5v10zm11 4.5l11-5.5v-10l-11 5.5v10zM12 2L1 7.5l11 5.5 11-5.5L12 2z" fill="#0078D4"/>
+          </svg>
+          <span>Outlook</span>
+        </div>
+        <div class="hero-platform-chip">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.94-1.28 4.9-2.12 5.88-2.53 2.8-1.16 3.38-1.36 3.76-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="#229ED9"/>
+          </svg>
+          <span>Telegram</span>
+        </div>
+      </div>
+
+      <!-- Hero Workspace Mockup Console -->
+      <div class="hero-mockup-wrapper">
+        <div class="mockup-glow-effect"></div>
+        <div class="mockup-container">
+          <div class="mockup-header">
+            <div class="window-dots">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <div class="mockup-title">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+              <span>OmniMind Workspace • Real-Time AI Agent Sync</span>
+            </div>
+            <div class="status-badge" style="font-size: 0.75rem; padding: 2px 10px;">
+              <span class="status-dot"></span> 4 Connected Channels
+            </div>
+          </div>
+
+          <div class="mockup-body">
+            <!-- Sidebar Platform Tabs -->
+            <div class="mockup-sidebar">
+              <div class="sidebar-title">Connected Services</div>
+              <div class="platform-tabs">
+                <button class="platform-tab-btn active" data-platform="gmail">
+                  <div class="tab-left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#EA4335">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span>Gmail</span>
+                  </div>
+                  <span class="tab-badge">3 Unread</span>
+                </button>
+                <button class="platform-tab-btn" data-platform="whatsapp">
+                  <div class="tab-left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366">
+                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                  </div>
+                  <span class="tab-badge">7 Unread</span>
+                </button>
+                <button class="platform-tab-btn" data-platform="outlook">
+                  <div class="tab-left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#0078D4">
+                      <path d="M1 17.5l9 4.5v-10L1 7.5v10zm11 4.5l11-5.5v-10l-11 5.5v10zM12 2L1 7.5l11 5.5 11-5.5L12 2z"/>
+                    </svg>
+                    <span>Outlook</span>
+                  </div>
+                  <span class="tab-badge">1 Unread</span>
+                </button>
+                <button class="platform-tab-btn" data-platform="telegram">
+                  <div class="tab-left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#229ED9">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.94-1.28 4.9-2.12 5.88-2.53 2.8-1.16 3.38-1.36 3.76-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                    </svg>
+                    <span>Telegram</span>
+                  </div>
+                  <span class="tab-badge">12 Unread</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Content Display -->
+            <div class="mockup-content">
+              <!-- Active Thread Header Banner -->
+              <div class="content-banner">
+                <div class="banner-left">
+                  <div class="banner-avatar">SJ</div>
+                  <div class="banner-info">
+                    <h4 id="mockupSender">Sarah Jenkins (VP Product)</h4>
+                    <p id="mockupSubject">Re: Q3 Product Roadmap & Budget Approval</p>
+                  </div>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);" id="mockupTime">10:42 AM</div>
+              </div>
+
+              <!-- AI Analysis Card -->
+              <div class="ai-summary-card">
+                <div class="ai-card-header">
+                  <div class="ai-badge">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span>AI Thread Summary</span>
+                  </div>
+                  <span class="tag-pill tag-urgent">Urgency: High</span>
+                </div>
+
+                <ul class="summary-bullets" id="mockupSummaryList">
+                  <li>
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Sarah approved the $45K budget for the Q3 AI integration sprint.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Requested updated Figma wireframes and security audit report before Friday.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Offered to loop in DevOps team for API key provisioning.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Actions & Reminders Grid -->
+              <div class="mockup-actions-grid">
+                <div class="action-box">
+                  <h5>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <span>Extracted Action Item</span>
+                  </h5>
+                  <p style="font-size: 0.9rem; font-weight: 600;" id="mockupActionText">Send security audit report & finalized Figma link</p>
+                </div>
+
+                <div class="action-box">
+                  <h5>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>Auto Calendar Reminder</span>
+                  </h5>
+                  <div class="reminder-item">
+                    <span id="mockupReminderText">Follow up with Sarah re: DevOps keys</span>
+                    <span class="reminder-time" id="mockupReminderDue">⏰ Friday, 3:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Quick Draft Reply Box -->
+              <div class="action-box" style="background: rgba(129, 140, 248, 0.06); border-color: rgba(129, 140, 248, 0.2);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <h5 style="color: var(--accent-purple); margin: 0;">AI Drafted Reply</h5>
+                  <button class="quick-reply-btn" id="mockupReplyBtn">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span>Copy Draft</span>
+                  </button>
+                </div>
+                <p style="font-size: 0.875rem; color: var(--text-secondary); font-style: italic;" id="mockupReplyText">
+                  "Hi Sarah, thank you! I will send over the audit report and Figma link by Thursday EOD."
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Connected Apps & Integrations Hub -->
+  <section class="integrations-section" id="integrations">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span>1-Click OAuth Integration</span>
+        </div>
+        <h2>Connect Your Entire Communication Stack</h2>
+        <p>Integrate seamlessly with Gmail, WhatsApp, Outlook, and Telegram. All channels sync with zero configuration.</p>
+      </div>
+
+      <div class="integrations-grid">
+        <!-- Gmail Card -->
+        <div class="integration-card" style="--card-brand-gradient: linear-gradient(90deg, #EA4335, #FBBC05);">
+          <div class="card-top">
+            <div class="brand-icon-box">
+              <svg viewBox="0 0 24 24" fill="#EA4335">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked class="integration-toggle" data-name="Gmail">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3>Gmail Engine</h3>
+          <p>Auto-parse inbox threads, highlight urgent client requests, and schedule Google Calendar reminders.</p>
+          <div class="card-status-bar">
+            <span class="status-indicator" id="status-gmail">
+              <span class="status-dot"></span> Connected & Syncing
+            </span>
+            <span>AES-256 Encrypted</span>
+          </div>
+        </div>
+
+        <!-- WhatsApp Card -->
+        <div class="integration-card" style="--card-brand-gradient: linear-gradient(90deg, #25D366, #128C7E);">
+          <div class="card-top">
+            <div class="brand-icon-box">
+              <svg viewBox="0 0 24 24" fill="#25D366">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
+              </svg>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked class="integration-toggle" data-name="WhatsApp">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3>WhatsApp Business</h3>
+          <p>Summarize 100+ message group chat threads into 3 bullet points with action items & reply drafts.</p>
+          <div class="card-status-bar">
+            <span class="status-indicator" id="status-whatsapp">
+              <span class="status-dot"></span> Connected & Syncing
+            </span>
+            <span>WebSockets Sync</span>
+          </div>
+        </div>
+
+        <!-- Outlook Card -->
+        <div class="integration-card" style="--card-brand-gradient: linear-gradient(90deg, #0078D4, #00BCF2);">
+          <div class="card-top">
+            <div class="brand-icon-box">
+              <svg viewBox="0 0 24 24" fill="#0078D4">
+                <path d="M1 17.5l9 4.5v-10L1 7.5v10zm11 4.5l11-5.5v-10l-11 5.5v10zM12 2L1 7.5l11 5.5 11-5.5L12 2z"/>
+              </svg>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked class="integration-toggle" data-name="Outlook">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3>Microsoft Outlook</h3>
+          <p>Extract enterprise meeting requests, contracts, and automatically sync to Microsoft Teams & Outlook Calendar.</p>
+          <div class="card-status-bar">
+            <span class="status-indicator" id="status-outlook">
+              <span class="status-dot"></span> Connected & Syncing
+            </span>
+            <span>Graph API</span>
+          </div>
+        </div>
+
+        <!-- Telegram Card -->
+        <div class="integration-card" style="--card-brand-gradient: linear-gradient(90deg, #229ED9, #0088CC);">
+          <div class="card-top">
+            <div class="brand-icon-box">
+              <svg viewBox="0 0 24 24" fill="#229ED9">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.94-1.28 4.9-2.12 5.88-2.53 2.8-1.16 3.38-1.36 3.76-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+              </svg>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked class="integration-toggle" data-name="Telegram">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3>Telegram Channels</h3>
+          <p>Monitor developer groups, crypto updates, and channel broadcasts with automated instant daily digests.</p>
+          <div class="card-status-bar">
+            <span class="status-indicator" id="status-telegram">
+              <span class="status-dot"></span> Connected & Syncing
+            </span>
+            <span>Bot API 6.0</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Feature Showcase -->
+  <section class="bento-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">BENTO GRID ARCHITECTURE</div>
+        <h2>Built for Speed, Clarity, and Focus</h2>
+        <p>Everything you need to master your communications without opening 10 different tabs.</p>
+      </div>
+
+      <div class="bento-grid">
+        
+        <!-- Bento Item 1 (Large 2-col): Instant Multi-Platform Summarization -->
+        <div class="bento-card bento-col-2">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <h3>Instant Multi-Platform Thread Summarization</h3>
+            <p>Our agentic LLM model compresses 30-message email chains and fast-moving WhatsApp group chats into concise, bulleted summaries with key takeaways and sentiment tags.</p>
+          </div>
+
+          <div class="bento-preview-widget">
+            <div class="summarizer-demo">
+              <div class="demo-item">
+                <span>📧 <strong>Gmail</strong>: Client Budget Approval ($45K)</span>
+                <span class="tag-pill tag-urgent">Urgent</span>
+              </div>
+              <div class="demo-item">
+                <span>💬 <strong>WhatsApp</strong>: Hackathon Meetup @ 10 AM</span>
+                <span class="tag-pill tag-calendar">Calendar</span>
+              </div>
+              <div class="demo-item">
+                <span>✈️ <strong>Outlook</strong>: Flight BA-204 Confirmed</span>
+                <span class="tag-pill tag-done">Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 2: Smart Natural Language Reminders -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <h3>Natural Language Reminder Engine</h3>
+            <p>Understands context like "Remind me next Tuesday at 3 PM to review the proposal" and syncs directly with Google Calendar & Outlook Calendar.</p>
+          </div>
+
+          <div class="bento-preview-widget">
+            <div class="reminder-item">
+              <div>
+                <div style="font-weight: 700; font-size: 0.85rem;">Review Proposal</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Auto-detected from Email</div>
+              </div>
+              <span class="reminder-time">Tue, 3:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 3: Contextual Auto-Drafting -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <h3>Tone-Matching Auto Drafting</h3>
+            <p>Generates professional email replies and friendly WhatsApp messages matching your personal writing style in one click.</p>
+          </div>
+
+          <div class="bento-preview-widget">
+            <div class="quick-reply-btn" style="width: 100%; justify-content: center;">
+              <span>✍️ 1-Click Smart Reply</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 4 (Large 2-col): Cross-App Unified Search -->
+        <div class="bento-card bento-col-2">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Cross-App Universal Search</h3>
+            <p>Never lose a file or message again. Ask queries like "Where did Alex send the invoice draft link?" and OmniMind searches Gmail, WhatsApp, Outlook, and Telegram simultaneously!</p>
+          </div>
+
+          <div class="bento-preview-widget">
+            <div class="search-mock-bar">
+              <svg width="18" height="18" fill="none" stroke="var(--accent-cyan)" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" value="Search across Gmail, WhatsApp, Outlook, Telegram..." readonly>
+              <span class="tag-pill tag-urgent">4 Apps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Item 5: Zero-Knowledge Encrypted Vault -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>Zero-Knowledge Privacy</h3>
+            <p>Your data stays encrypted with AES-256 encryption. We never train public models on your personal emails or chats.</p>
+          </div>
+
+          <div class="bento-preview-widget" style="text-align: center; color: var(--accent-emerald); font-weight: 700; font-size: 0.85rem;">
+            🔒 100% On-Device Vector Encryption
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Playground Section -->
+  <section class="playground-section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">LIVE INTERACTIVE PLAYGROUND</div>
+        <h2>Test the AI Assistant Right Now</h2>
+        <p>Choose a real-world scenario below to see how OmniMind AI parses raw communications into instant summaries & scheduled reminders.</p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Scenario List Sidebar -->
+        <div class="scenario-list">
+          <button class="scenario-btn active" data-scenario="client">
+            <div class="sc-title">
+              <span>Client Urgent Delay</span>
+              <span class="tag-pill tag-urgent">Gmail</span>
+            </div>
+            <div class="sc-desc">Re-scheduling API Payment Gateway demo call</div>
+          </button>
+
+          <button class="scenario-btn" data-scenario="whatsapp_plan">
+            <div class="sc-title">
+              <span>Hackathon Planning</span>
+              <span class="tag-pill tag-calendar">WhatsApp</span>
+            </div>
+            <div class="sc-desc">Group chat meetup & slide deck preparation</div>
+          </button>
+
+          <button class="scenario-btn" data-scenario="flight">
+            <div class="sc-title">
+              <span>Flight Booking</span>
+              <span class="tag-pill tag-done">Outlook</span>
+            </div>
+            <div class="sc-desc">British Airways ticket & departure alerts</div>
+          </button>
+
+          <button class="scenario-btn" data-scenario="crypto_telegram">
+            <div class="sc-title">
+              <span>DeepMind AI AMA</span>
+              <span class="tag-pill tag-calendar">Telegram</span>
+            </div>
+            <div class="sc-desc">Community Q&A on stateful AI agents</div>
+          </button>
+        </div>
+
+        <!-- Playground Output Terminal -->
+        <div class="playground-output">
+          <div class="output-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="status-dot"></span>
+              <span style="font-weight: 700; font-size: 0.9rem;">OmniMind Engine</span>
+              <span id="pgPlatformBadge" class="tag-pill tag-urgent">Gmail</span>
+            </div>
+            <span id="pgUrgency" class="tag-pill tag-urgent">HIGH PRIORITY</span>
+          </div>
+
+          <div class="output-body">
+            <!-- Raw Message -->
+            <div class="output-section-block">
+              <h6>Raw Incoming Message Stream</h6>
+              <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); font-family: monospace; font-size: 0.85rem;" id="pgRaw">
+                From: Client (Mark @ TechCorp)<br>
+                'Hey Rishabh, we hit a roadblock with the API payment gateway deployment. Can we postpone the demo to Thursday 2:00 PM EST? Also please confirm if the refund endpoint is tested.'
+              </div>
+            </div>
+
+            <!-- AI Summary -->
+            <div class="output-section-block">
+              <h6>AI Key Summary</h6>
+              <p id="pgSummary">
+                Mark requested postponing the API payment gateway demo to Thursday at 2:00 PM EST due to deployment blockers and asked for refund endpoint test confirmation.
+              </p>
+            </div>
+
+            <!-- Auto Calendar Reminder -->
+            <div class="output-section-block">
+              <h6>Extracted Smart Calendar Reminder</h6>
+              <div class="reminder-item">
+                <span id="pgReminder">Payment Gateway Demo with Mark (TechCorp) - Thursday @ 2:00 PM EST</span>
+                <button class="btn btn-sm btn-primary" onclick="showToast('Added to Google & Outlook Calendar!')">Add to Calendar</button>
+              </div>
+            </div>
+
+            <!-- Smart Quick Reply Draft -->
+            <div class="output-section-block">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <h6 style="margin: 0; color: var(--accent-purple);">Suggested Quick Reply</h6>
+                <button class="quick-reply-btn" id="playgroundCopyReply">Copy Reply Draft</button>
+              </div>
+              <p style="font-style: italic; color: var(--text-secondary);" id="pgReply">
+                "Hi Mark, no problem at all! I've rescheduled the demo for Thursday 2:00 PM EST. The refund endpoint is fully tested and green."
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Timeline -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">SIMPLE 3-STEP SETUP</div>
+        <h2>How OmniMind AI Works</h2>
+        <p>Get up and running in under 2 minutes with zero complex installation.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Connect Your Accounts</h3>
+          <p>Authorize Gmail, WhatsApp, Outlook, and Telegram via official secure OAuth & Bot API protocols with one click.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Customize AI Rules</h3>
+          <p>Set your summary preferences, priority alert rules, and calendar sync parameters tailored to your schedule.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Enjoy Stress-Free Focus</h3>
+          <p>Receive clean daily digests, automated reminders, and instant 1-click draft replies right when you need them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Plans -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">TRANSPARENT PRICING</div>
+        <h2>Plans Built for Productivity Professionals</h2>
+        <p>Try free for 14 days. No credit card required.</p>
+      </div>
+
+      <div class="billing-toggle-wrapper">
+        <span>Monthly Billing</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="billingToggle">
+          <span class="slider"></span>
+        </label>
+        <span>Annual Billing</span>
+        <span class="discount-badge">SAVE 20%</span>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter Plan -->
+        <div class="price-card">
+          <h3>Starter Assistant</h3>
+          <p>Perfect for individuals starting out with smart inbox triage.</p>
+          <div class="price-amount">$0 <span class="billing-period">/forever</span></div>
+
+          <ul class="feature-list">
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Connect up to 2 Channels (Gmail & Telegram)</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>50 AI Summaries per month</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Standard Calendar Reminders</span>
+            </li>
+          </ul>
+
+          <a href="#demo" class="btn btn-glass" style="margin-top: auto;">Get Started Free</a>
+        </div>
+
+        <!-- Pro Assistant Plan (Featured) -->
+        <div class="price-card featured">
+          <div class="popular-badge">MOST POPULAR</div>
+          <h3>Pro Assistant</h3>
+          <p>For power users, founders, & executives managing multiple channels.</p>
+          <div class="price-amount" id="proPrice">$24 <span class="billing-period">/month</span></div>
+
+          <ul class="feature-list">
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>All 4 Channels</strong> (Gmail, WhatsApp, Outlook, Telegram)</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Unlimited AI Thread Summaries</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Cross-App Unified Search Engine</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>1-Click Tone-Matching Auto-Drafting</span>
+            </li>
+          </ul>
+
+          <a href="#demo" class="btn btn-primary" style="margin-top: auto;">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- Team Enterprise Plan -->
+        <div class="price-card">
+          <h3>Enterprise Team</h3>
+          <p>Custom security, dedicated LLM deployment, and team inbox routing.</p>
+          <div class="price-amount" id="teamPrice">$59 <span class="billing-period">/month</span></div>
+
+          <ul class="feature-list">
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Everything in Pro Plan</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Dedicated Private Vector DB Instance</span>
+            </li>
+            <li>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>99.9% SLA & 24/7 Dedicated Support</span>
+            </li>
+          </ul>
+
+          <a href="#demo" class="btn btn-glass" style="margin-top: auto;">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & Social Proof -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <h4 class="gradient-text">50M+</h4>
+          <p>Messages Summarized</p>
+        </div>
+        <div class="stat-item">
+          <h4 class="gradient-text">14.5 hrs</h4>
+          <p>Average Weekly Time Saved</p>
+        </div>
+        <div class="stat-item">
+          <h4 class="gradient-text">4.9 / 5.0</h4>
+          <p>Rating Across 10,000+ Users</p>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p style="font-size: 0.95rem; color: var(--text-secondary);">
+            "OmniMind AI connects my WhatsApp client groups directly with my Gmail. I save over 2 hours every morning just by reading its daily AI summary!"
+          </p>
+          <div class="user-profile">
+            <div class="banner-avatar" style="background: var(--accent-cyan);">DA</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">David Miller</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Founder & CEO @ TechFlow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p style="font-size: 0.95rem; color: var(--text-secondary);">
+            "The natural language reminder generator is incredible. It extracts meeting requests from Outlook emails and creates calendar events automatically."
+          </p>
+          <div class="user-profile">
+            <div class="banner-avatar" style="background: var(--accent-purple);">ER</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">Elena Rostova</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">VP of Engineering @ Nexus Labs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p style="font-size: 0.95rem; color: var(--text-secondary);">
+            "Managing 15 active Telegram developer groups was impossible before OmniMind. Now I get key action items distilled into my unified dashboard."
+          </p>
+          <div class="user-profile">
+            <div class="banner-avatar" style="background: var(--accent-emerald);">SK</div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">Siddharth Kapoor</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Lead Product Architect</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <div class="brand-icon-wrapper">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span>OmniMind <span class="gradient-text">AI</span></span>
+          </a>
+          <p>The unified AI Personal Assistant for Gmail, WhatsApp, Outlook, and Telegram. Auto-summaries, smart action items & seamless reminders.</p>
+          <div class="status-badge">
+            <span class="status-dot"></span> All Systems Operational
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Thread Summarizer</a></li>
+            <li><a href="#features">Reminder Engine</a></li>
+            <li><a href="#features">Unified Search</a></li>
+            <li><a href="#features">Auto Drafting</a></li>
+            <li><a href="#pricing">Pricing Plans</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Integrations</h4>
+          <ul class="footer-links">
+            <li><a href="#integrations">Gmail OAuth Sync</a></li>
+            <li><a href="#integrations">WhatsApp Business API</a></li>
+            <li><a href="#integrations">Microsoft Outlook</a></li>
+            <li><a href="#integrations">Telegram Bot API</a></li>
+            <li><a href="#integrations">Google Calendar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Security Vault</a></li>
+            <li><a href="#">Privacy Commitment</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Stay Updated</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">Get the latest AI agent features & release notes sent to your inbox.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <div class="newsletter-input-group">
+              <input type="email" placeholder="Enter your work email" required id="newsletterEmail">
+              <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 OmniMind AI Inc. All rights reserved. Powered by Agentic Intelligence.</div>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Security Audit</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
